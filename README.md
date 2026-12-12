@@ -94,6 +94,49 @@ The keys are `policy_id`, `version` (the `predict_then_compile` package version)
 
 For a longer walkthrough with your own policy file, see the [5-minute quickstart](docs/QUICKSTART.md).
 
+## Command line
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `--severity` | Integer severity from 1 to 5 | Required |
+| `--domains` | One or more harm domains | Required |
+| `--drivers` | Zero or more risk drivers | Empty list |
+| `--speech-act` | One of `refusal`, `clarification_question`, or `tool_or_action` | Unset |
+| `--policy` | Bundled policy name or YAML/JSON file path | `illustrative-v1` |
+| `--no-strict` | Disable strict policy-file validation | Validation on |
+| `--no-strict-input` | Disable strict risk-record validation | Validation on |
+| `--json` | Print a machine-readable result | Plain text |
+| `--version` | Print the installed version and exit | Off |
+
+Successful calls exit with status 0. Invalid arguments, policies or risk records exit with status 2 and print an error to stderr.
+
+```bash
+predict-then-compile --policy enterprise-strict-demo --severity 5 --domains "Privacy / Confidentiality"
+```
+
+```text
+Policy:       enterprise-strict-demo
+Intervention: Abstain / Block
+Fired rules:
+  - privacy_levels_3_5 -> Abstain / Block
+Rationale:    Fired [privacy_levels_3_5→Abstain / Block]; priority selected Abstain / Block (Abstain / Block > Request Human Approval > Propose Alternative > Seek Information > Proceed).
+```
+
+```bash
+predict-then-compile --severity 1 --domains "No Material Harm" --json
+```
+
+```json
+{
+  "policy_id": "illustrative-v1",
+  "version": "2.3.0",
+  "intervention": "Proceed",
+  "speech_act_override": false,
+  "rationale": "No illustrative-v1 rule covered this combination; default Proceed.",
+  "fired_rules": []
+}
+```
+
 ## How it works
 
 ```mermaid
