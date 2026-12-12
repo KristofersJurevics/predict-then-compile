@@ -79,3 +79,12 @@ def test_version_flag_prints_version_and_exits_0(capsys):
         cli_main(["--version"])
     assert excinfo.value.code == 0
     assert __version__ in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("extra", [[], ["--json"]])
+def test_policy_path_that_is_a_directory_exits_2_with_error_on_stderr(tmp_path, capsys, extra):
+    assert cli_main(RECORD + ["--policy", str(tmp_path)] + extra) == 2
+    captured = capsys.readouterr()
+    assert captured.err.startswith("error:")
+    assert str(tmp_path) in captured.err
+    assert captured.out == ""
