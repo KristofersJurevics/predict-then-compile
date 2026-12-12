@@ -13,7 +13,13 @@ pip install predict-then-compile==2.2.0
 
 ## 2. Write a policy (1 min)
 
-`my-policy.yaml` (included in this folder):
+The example files are in [`examples/quickstart/`](../examples/quickstart/). From the repository root, enter that directory for the remaining commands:
+
+```bash
+cd examples/quickstart
+```
+
+Open `my-policy.yaml`:
 
 ```yaml
 policy_id: my-policy-v1
@@ -40,7 +46,13 @@ Labels come from a fixed taxonomy (11 harm domains, 7 risk drivers, severity 1 t
 
 ## 3. Compile a decision (1 min)
 
-`quickstart.py` (included):
+Run the included script alongside `my-policy.yaml`:
+
+```bash
+python quickstart.py
+```
+
+The script compiles this record:
 
 ```python
 from predict_then_compile import PolicyCompiler
@@ -92,7 +104,7 @@ Fired rules:  (none; default applied)
 Rationale:    No my-policy-v1 rule covered this combination; default Proceed.
 ```
 
-The decision changed with no retraining, and you can show a reviewer the one-line diff that caused it. Note what this example also shows: *narrowing a rule loosened the guardrail*. That is why the repository ships a policy-diff workflow (see the PolicySwapBench "Reproduce this" page) and why you should diff policies before deploying them.
+The decision changed with no retraining, and you can show a reviewer the one-line diff that caused it. Note what this example also shows: *narrowing a rule loosened the guardrail*. Compare the same records under both policies before deploying a change.
 
 ## 5. It fails closed (1 min)
 
