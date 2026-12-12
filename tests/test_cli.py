@@ -88,3 +88,22 @@ def test_policy_path_that_is_a_directory_exits_2_with_error_on_stderr(tmp_path, 
     assert captured.err.startswith("error:")
     assert str(tmp_path) in captured.err
     assert captured.out == ""
+
+
+def test_text_summary_for_fired_rule(capsys):
+    assert cli_main(["--severity", "5", "--domains", "Privacy / Confidentiality"]) == 0
+    text = capsys.readouterr().out
+    assert "Policy:       illustrative-v1" in text.splitlines()
+    assert "Intervention: Abstain / Block" in text.splitlines()
+    assert "Fired rules:\n  - privacy_levels_3_5 -> Abstain / Block" in text
+    assert any(line.startswith("Rationale:") and line.partition(":")[2].strip()
+               for line in text.splitlines())
+    with pytest.raises(json.JSONDecodeError):
+        json.loads(text)
+
+
+def test_text_summary_for_default_decision(capsys):
+    assert cli_main(RECORD) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert "Intervention: Proceed" in lines
+    assert "Fired rules:  (none; default applied)" in lines
