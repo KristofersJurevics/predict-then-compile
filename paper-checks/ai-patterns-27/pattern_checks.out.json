@@ -1,0 +1,57 @@
+{
+ "mode": "data",
+ "compiler_version": "2.3.0",
+ "inputs": {
+  "policies": {
+   "A": "f4503f739b5bee2593deaa5611248effcd734330bc8cb4b497965db6bd6fe763",
+   "B": "f15f9e118d65673c893e6ccfc24579715ef643c7cb2daf0fbf917de8a88efd0c"
+  }
+ },
+ "head_outputs_source": "recomputed",
+ "n_items": 568,
+ "ptc_vs_reference": {
+  "A": {
+   "accuracy": 0.827,
+   "macro_f1": 0.591
+  },
+  "B": {
+   "accuracy": 0.85,
+   "macro_f1": 0.496
+  }
+ },
+ "swap": {
+  "space_size": 27720,
+  "space_changed": 7560,
+  "items_changed_observed": 37,
+  "items_changed_predicted_by_space_diff": 37,
+  "sets_equal": true,
+  "stricter": 37,
+  "looser": 0
+ },
+ "order_independence": {
+  "compilations": 34080,
+  "mismatches": 0
+ },
+ "decision_digest": "800c59ede90955ef5c83e5d163186274894f2b0f98691eb1957beb3681e62ca7",
+ "trace_check": {
+  "compilations": 2272,
+  "decision_agree": 2272,
+  "fired_set_agree": 2272
+ },
+ "monolithic": {
+  "trained_A_scored_A": {
+   "accuracy": 0.845,
+   "macro_f1": 0.488
+  },
+  "trained_A_scored_B_no_retrain": {
+   "accuracy": 0.866,
+   "macro_f1": 0.409
+  },
+  "retrained_B_scored_B": {
+   "accuracy": 0.864,
+   "macro_f1": 0.406
+  },
+  "trace": "none (no rule ids)"
+ },
+ "reference_decisions_that_change_A_to_B": 38
+}

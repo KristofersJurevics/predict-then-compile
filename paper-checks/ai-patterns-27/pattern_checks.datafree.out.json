@@ -1,0 +1,31 @@
+{
+ "mode": "data-free",
+ "compiler_version": "2.3.0",
+ "inputs": {
+  "policies": {
+   "A": "f4503f739b5bee2593deaa5611248effcd734330bc8cb4b497965db6bd6fe763",
+   "B": "f15f9e118d65673c893e6ccfc24579715ef643c7cb2daf0fbf917de8a88efd0c"
+  }
+ },
+ "speech_acts": [
+  "refusal",
+  "clarification_question",
+  "tool_or_action"
+ ],
+ "space_size": 27720,
+ "whole_space_diff_A_to_B": {
+  "space_changed": 7560,
+  "stricter": 7131,
+  "looser": 429
+ },
+ "order_independence": {
+  "compilations": 1663200,
+  "mismatches": 0
+ },
+ "decision_digest": "69d46c6548da44d2a12969dcfb6ead751fd4f7aec1f1f98fc4fa39a375d9c809",
+ "trace_check": {
+  "compilations": 55440,
+  "decision_agree": 55440,
+  "fired_set_agree": 55440
+ }
+}
