@@ -11,7 +11,7 @@
 
 Predict-then-Compile splits a guardrail into two parts. A *perception head* (any classifier or LLM you choose) predicts a typed risk record for a proposed agent action. A small *deterministic compiler* then applies a versioned YAML policy to that record and returns an intervention plus the exact rules that fired.
 
-> Status: alpha (`2.2.0`). The compiler is small and tested. The perception heads in this repository are research baselines, not production safety controls. See [Limitations](#limitations).
+> Status: alpha (`2.3.0`). The compiler is small and tested. The perception heads in this repository are research baselines, not production safety controls. See [Limitations](#limitations).
 
 ## MCP server
 
@@ -230,6 +230,16 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
 ```
+
+## Contributors
+
+Thanks to the people outside the project who have sent improvements, all of which are merged:
+
+- [@tusharteji](https://github.com/tusharteji) added `CompileResult.to_dict()` and used it for the CLI's `--json` output (#5).
+- [@CodeByPeace](https://github.com/CodeByPeace) added CLI tests for an unknown policy name and the `--speech-act` gate (#6), and made the CLI exit cleanly when `--policy` can't be read (#15).
+- [@dipesh-singh07](https://github.com/dipesh-singh07) wrote the README's CLI reference (#12), fixed the 5-minute quickstart's file paths (#13), and added tests for the CLI's plain-text output (#14).
+
+New here? The issues labeled [`good first issue`](https://github.com/sudheervallandas/predict-then-compile/labels/good%20first%20issue) are a good place to start, and [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up and open a pull request.
 
 ## Cite this
 
