@@ -42,7 +42,7 @@ rules:
 ```
 
 Labels come from a fixed taxonomy (11 harm domains, 7 risk drivers, severity 1 to 5). Print them with
-`python -c "from predict_then_compile import HARM_DOMAINS, RISK_DRIVERS; print(HARM_DOMAINS, RISK_DRIVERS)"`.
+`python -c "from predict_then_compile import HARM_DOMAINS, RISK_DRIVERS; print(HARM_DOMAINS, RISK_DRIVERS)"`, or see the [policy file reference](POLICY_FORMAT.md) for the full list of keys, conditions, and speech-act gate options.
 
 ## 3. Compile a decision (1 min)
 
