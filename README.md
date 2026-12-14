@@ -233,11 +233,11 @@ pytest
 
 ## Contributors
 
-Thanks to the people outside the project who have sent improvements, all of which are merged:
+Thank you to everyone outside the project who has sent improvements. Every pull request listed here is merged.
 
-- [@tusharteji](https://github.com/tusharteji) added `CompileResult.to_dict()` and used it for the CLI's `--json` output (#5).
-- [@CodeByPeace](https://github.com/CodeByPeace) added CLI tests for an unknown policy name and the `--speech-act` gate (#6), and made the CLI exit cleanly when `--policy` can't be read (#15).
-- [@dipesh-singh07](https://github.com/dipesh-singh07) wrote the README's CLI reference (#12), fixed the 5-minute quickstart's file paths (#13), and added tests for the CLI's plain-text output (#14).
+- [@tusharteji](https://github.com/tusharteji) added `CompileResult.to_dict()` and used it for the CLI's `--json` output ([#5](https://github.com/sudheervallandas/predict-then-compile/pull/5)).
+- [@CodeByPeace](https://github.com/CodeByPeace) added CLI tests for an unknown policy name and the `--speech-act` gate ([#6](https://github.com/sudheervallandas/predict-then-compile/pull/6)), and made the CLI exit cleanly when `--policy` can't be read ([#15](https://github.com/sudheervallandas/predict-then-compile/pull/15)).
+- [@dipesh-singh07](https://github.com/dipesh-singh07) wrote the README's CLI reference ([#12](https://github.com/sudheervallandas/predict-then-compile/pull/12)), fixed the 5-minute quickstart's file paths ([#13](https://github.com/sudheervallandas/predict-then-compile/pull/13)), and added tests for the CLI's plain-text output ([#14](https://github.com/sudheervallandas/predict-then-compile/pull/14)).
 
 New here? The issues labeled [`good first issue`](https://github.com/sudheervallandas/predict-then-compile/labels/good%20first%20issue) are a good place to start, and [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up and open a pull request.
 
