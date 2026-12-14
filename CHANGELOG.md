@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+- When rejecting a risk record, the CLI now suggests `--no-strict-input` instead of
+  the Python argument `strict_input=False`.
+
 ## [2.3.0] — 2026-12-11
 
 - Add `predict-then-compile-mcp`, an MCP server (stdio) with three tools: `check_action`
