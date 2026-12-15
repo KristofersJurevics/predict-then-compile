@@ -69,7 +69,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = compiler.compile(args.severity, args.domains, args.drivers, args.speech_act)
     except ValueError as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        # Only translate the final hint, never a label quoted in the rejection reason.
+        reason, hint, rest = str(exc).rpartition("Pass strict_input=False to PolicyCompiler")
+        if hint:
+            hint = "Pass --no-strict-input"
+        print(f"error: {reason}{hint}{rest}", file=sys.stderr)
         return 2
     if args.json:
         json.dump(result.to_dict(), sys.stdout, indent=2)

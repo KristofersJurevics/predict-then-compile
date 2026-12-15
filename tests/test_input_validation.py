@@ -73,6 +73,7 @@ def test_all_problems_are_reported_together(compiler):
     with pytest.raises(ValueError) as info:
         compiler.compile(9, ["Nope"], ["Nada"], "shout")
     message = str(info.value)
+    assert "Pass strict_input=False to PolicyCompiler" in message
     for word in ("risk_severity", "risk_domains", "risk_drivers", "speech_act"):
         assert word in message
 

@@ -43,6 +43,18 @@ def test_unknown_policy_name_exits_2_with_error_on_stderr(capsys, extra):
     assert captured.out == ""
 
 
+@pytest.mark.parametrize("extra", [[], ["--json"]])
+def test_invalid_record_suggests_cli_flag(capsys, extra):
+    assert cli_main(["--severity", "9", "--domains", "Financial / Assets"] + extra) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == (
+        "error: Invalid risk record (not compiled; treat as do-not-proceed): "
+        "risk_severity must be an integer from 1 to 5, got 9. "
+        "Pass --no-strict-input to keep the 2.1.x fall-through behaviour.\n"
+    )
+
+
 def test_speech_act_refusal_overrides_block_in_json(gate_policy_path, capsys):
     args = RECORD + ["--policy", gate_policy_path, "--speech-act", "refusal", "--json"]
     assert cli_main(args) == 0
