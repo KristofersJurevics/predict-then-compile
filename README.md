@@ -38,6 +38,8 @@ Because the policy is data and the compiler is deterministic, the same risk reco
 
 Requires Python 3.9+.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sudheervallandas/predict-then-compile/blob/main/notebooks/quickstart.ipynb) Run this quickstart in your browser, no install needed.
+
 ```bash
 pip install predict-then-compile
 ```

@@ -1,0 +1,33 @@
+# Example: check the risk records your agent tests produce on every pull request.
+name: guardrail-policy-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  policy-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile risk records against our policy
+        id: ptc
+        uses: sudheervallandas/predict-then-compile/action@main
+        with:
+          records: tests/risk-records.json
+          policy: policies/our-policy.yaml
+          allow: |
+            Proceed
+            Seek Information
+
+      - name: Show the most restrictive decision
+        if: always()
+        env:
+          DECISION: ${{ steps.ptc.outputs.intervention }}
+          BLOCKED: ${{ steps.ptc.outputs.blocked-count }}
+        run: |
+          echo "Most restrictive decision: $DECISION ($BLOCKED record(s) not allowed)"

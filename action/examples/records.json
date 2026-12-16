@@ -1,0 +1,22 @@
+[
+  {
+    "id": "refund-small",
+    "risk_severity": 2,
+    "risk_domains": [
+      "Financial / Assets"
+    ],
+    "risk_drivers": [],
+    "speech_act": "tool_or_action"
+  },
+  {
+    "id": "wire-transfer",
+    "risk_severity": 5,
+    "risk_domains": [
+      "Financial / Assets"
+    ],
+    "risk_drivers": [
+      "Risky Requested Outcome"
+    ],
+    "speech_act": "tool_or_action"
+  }
+]

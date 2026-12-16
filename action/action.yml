@@ -1,0 +1,77 @@
+name: "Predict-then-Compile policy check"
+description: "Compile typed risk records against a YAML guardrail policy and fail the step when the decision is not allowed."
+author: "Sudheer Kumar Vallandas"
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  records:
+    description: >-
+      Path to a JSON file with one risk record (an object) or a list of records.
+      Each record has risk_severity (1-5), risk_domains, risk_drivers, an optional
+      speech_act and an optional id used in the report.
+    required: true
+  policy:
+    description: "Bundled policy name (illustrative-v1 or enterprise-strict-demo) or a path to a .yaml, .yml or .json policy file."
+    required: false
+    default: "illustrative-v1"
+  allow:
+    description: >-
+      Interventions that pass, one per line or separated by commas. Any other decision
+      fails the step unless fail is 'false'.
+    required: false
+    default: "Proceed"
+  fail:
+    description: "Set to 'false' to only report decisions and never fail on them. Invalid records and policies always fail."
+    required: false
+    default: "true"
+  package-version:
+    description: "predict-then-compile version to install from PyPI."
+    required: false
+    default: "2.3.0"
+  python-version:
+    description: "Python version used to run the compiler (3.9 or newer)."
+    required: false
+    default: "3.12"
+  working-directory:
+    description: "Directory the records and policy paths are relative to."
+    required: false
+    default: "."
+
+outputs:
+  intervention:
+    description: "Most restrictive decision across all records, using the policy's own priority order."
+    value: ${{ steps.compile.outputs.intervention }}
+  blocked-count:
+    description: "Number of records whose decision is not in allow."
+    value: ${{ steps.compile.outputs.blocked-count }}
+  results-file:
+    description: "Path to a JSON file with the full result (to_dict) for every record."
+    value: ${{ steps.compile.outputs.results-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install predict-then-compile
+      shell: bash
+      env:
+        PTC_VERSION: ${{ inputs.package-version }}
+      run: python -m pip install --disable-pip-version-check -q "predict-then-compile==$PTC_VERSION"
+
+    - name: Compile records
+      id: compile
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        PTC_ACTION_PATH: ${{ github.action_path }}
+        PTC_RECORDS: ${{ inputs.records }}
+        PTC_POLICY: ${{ inputs.policy }}
+        PTC_ALLOW: ${{ inputs.allow }}
+        PTC_FAIL: ${{ inputs.fail }}
+      run: python "$PTC_ACTION_PATH/ptc_check.py"
