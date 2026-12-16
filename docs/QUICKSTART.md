@@ -1,6 +1,6 @@
 # Predict-then-Compile: 5-minute quickstart
 
-> Every command below was run against `predict-then-compile==2.2.0` from PyPI in a fresh virtualenv (Python 3.13); outputs are copied from those runs.
+> Every command below was run against `predict-then-compile==2.3.0` from PyPI in a fresh virtualenv (Python 3.13); outputs are copied from those runs.
 
 **What you get:** an agent guardrail where the *decision* is a YAML file you can read, review, version and change, and every decision names the rules that produced it. A model (or any classifier) only has to fill in a small typed "risk record". It does not detect prompt injection or unsafe content by itself.
 
@@ -8,7 +8,7 @@
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install predict-then-compile==2.2.0
+pip install predict-then-compile==2.3.0
 ```
 
 ## 2. Write a policy (1 min)
@@ -132,5 +132,5 @@ In every example the risk estimator is a hand-written toy lookup. Replace it wit
 ## What to know before relying on it
 
 - The compiler decides only from the record it is given. A fooled or wrong perception head gives a wrong decision, and it will be deterministic and well-explained.
-- It is alpha software (2.2.0). The bundled policies are demonstrations. Write and review your own.
+- It is alpha software (2.3.0). The bundled policies are demonstrations. Write and review your own.
 - Tell us what broke or surprised you: a [GitHub issue](https://github.com/sudheervallandas/predict-then-compile/issues) is the most useful thing you can send.
