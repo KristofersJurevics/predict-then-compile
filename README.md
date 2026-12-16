@@ -94,6 +94,8 @@ The keys are `policy_id`, `version` (the `predict_then_compile` package version)
 
 For a longer walkthrough with your own policy file, see the [5-minute quickstart](docs/QUICKSTART.md).
 
+If you find this useful, a star on the repository helps other people find it.
+
 ## Command line
 
 | Option | Meaning | Default |
