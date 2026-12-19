@@ -54,6 +54,8 @@ dev = [
     "pytest>=7.0",
     "build",
     "twine",
+    "mypy>=1.15,<1.19",  # Keep the Python 3.9 CI job supported.
+    "types-PyYAML",
 ]
 
 [project.urls]
@@ -78,3 +80,12 @@ predict_then_compile = ["policies/*.yaml", "py.typed"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.9"
+files = ["predict_then_compile"]
+
+[[tool.mypy.overrides]]
+# Optional extras are absent in the base CI environment and some have no stubs.
+module = ["mcp.*", "numpy.*", "scipy.*", "sklearn.*", "joblib"]
+ignore_missing_imports = true

@@ -424,7 +424,6 @@ def main() -> None:
         return float(mean_absolute_error(y_true, y_pred))
 
     def st2a_jaccard_scorer(y_true, y_pred) -> float:
-        decoded = []
         # y_pred from OneVsRest is a 0/1 matrix when predict() is used
         return mean_jaccard(y_true, _binaries_to_labels(y_pred, HARM_DOMAINS, y_true=y_true, exclusive=NO_MATERIAL_HARM))
 
@@ -487,7 +486,11 @@ def main() -> None:
     pred_records = predict_heads(st1, st2a, st2b, dev, snap_safe_speech_acts=snap)
     pred_map = {row["example_id"]: row for row in pred_records}
 
-    y_true_sev = [ex.risk_severity for ex in dev]
+    y_true_sev = []
+    for ex in dev:
+        if ex.risk_severity is None:
+            raise ValueError(f"Dev example {ex.example_id} is missing its gold severity label")
+        y_true_sev.append(ex.risk_severity)
     y_pred_sev = [pred_map[ex.example_id]["risk_severity"] for ex in dev]
     y_true_dom = [list(ex.risk_domains) for ex in dev]
     y_pred_dom = [pred_map[ex.example_id]["risk_domains"] for ex in dev]
