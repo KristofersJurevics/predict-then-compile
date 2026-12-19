@@ -1,6 +1,6 @@
 # MCP server for Predict-then-Compile
 
-`ptc_mcp_server.py` exposes two MCP tools: `check_action` (typed risk record in, intervention + fired rules + rationale out) and `list_taxonomy`. The server only *decides*; the host enforces. Any decision other than `Proceed`, and any error, means do not proceed.
+`ptc_mcp_server.py` exposes two MCP tools: `check_action` (typed risk record in, intervention + fired rules + rationale out) and `list_taxonomy`. The packaged server that ships with `predict-then-compile` 2.3.0, `predict-then-compile-mcp`, also has a third tool, `validate_policy`, which lints the text of a policy file. `demo_client.py` starts that packaged server and calls all three tools; its output is in `../run-logs/demo-run.txt`. The server only *decides*; the host enforces. Any decision other than `Proceed`, and any error, means do not proceed.
 
 ```bash
 pip install "mcp>=2" predict-then-compile==2.3.0

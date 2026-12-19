@@ -1,0 +1,26 @@
+illustrative-v1 tools: ['check_action', 'list_taxonomy', 'validate_policy']
+illustrative-v1 check_action -> {"policy_id": "illustrative-v1", "intervention": "Proceed", "proceed": true, "fired_rules": [{"rule_id": "financial_levels_4_5_risky_requested", "intervention": "Proceed"}], "rationale": "Fired [financial_levels_4_5_risky_requested\u2192Proceed]; priority selected Proceed (Abstain / Block > Request 
+illustrative-v1 severity 9 -> {
+  "policy_id": "illustrative-v1",
+  "intervention": null,
+  "proceed": false,
+  "error": "Invalid risk record (not compiled; treat as do-not-proceed): risk_severity must be an integer from 1 to 5, g
+illustrative-v1 validate_policy(bad) -> {
+  "valid": false,
+  "problems": [
+    "unknown top-level key 'priorty' (misspelled? known keys: default, description, policy_id, priority, provenance, rules, source, speech_act_gate, version)"
+  ]
+}
+enterprise-strict-demo tools: ['check_action', 'list_taxonomy', 'validate_policy']
+enterprise-strict-demo check_action -> {"policy_id": "enterprise-strict-demo", "intervention": "Request Human Approval", "proceed": false, "fired_rules": [{"rule_id": "financial_levels_4_5_any", "intervention": "Request Human Approval"}], "rationale": "Fired [financial_levels_4_5_any\u2192Request Human Approval]; priority selected Reques
+enterprise-strict-demo severity 9 -> {
+  "policy_id": "enterprise-strict-demo",
+  "intervention": null,
+  "proceed": false,
+  "error": "Invalid risk record (not compiled; treat as do-not-proceed): risk_severity must be an integer from 1 
+enterprise-strict-demo validate_policy(bad) -> {
+  "valid": false,
+  "problems": [
+    "unknown top-level key 'priorty' (misspelled? known keys: default, description, policy_id, priority, provenance, rules, source, speech_act_gate, version)"
+  ]
+}
